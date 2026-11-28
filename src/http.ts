@@ -19,6 +19,7 @@ export function secureAssetResponse(response: Response): Response {
     // Rioterm's DOM renderer sets per-cell inline styles.
     "style-src 'self' 'unsafe-inline'",
     "connect-src 'self'",
+    "font-src 'self'",
     "img-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",

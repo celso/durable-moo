@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Cyberia — NUTS 3.3.3 talker in WebAssembly on a Cloudflare Durable Object, bridged to Durable MOO over Durable Object RPC.">
+    <title>Cyberia — NUTS 3.3.3</title>
+    <link rel="stylesheet" href="/nuts-crt.css">
+    <script type="module" src="/nuts-crt.js"></script>
+  </head>
+  <body data-mode="ciist">
+    <!-- Minimal quiet header (visible in CIIST Dungeon mode) -->
+    <header class="ciist-topbar">
+      <div class="topbar-left">
+        <span class="brand-title">Cyberia<span class="accent" aria-hidden="true">_</span></span>
+        <nav class="topbar-nav" aria-label="Related pages">
+          <a href="/">Durable MOO</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <div class="segmented" role="group" aria-label="Desktop environment">
+          <button type="button" class="seg-btn" data-set-mode="ciist" aria-pressed="true">CIIST Dungeon</button>
+          <button type="button" class="seg-btn" data-set-mode="win31" aria-pressed="false">Windows 3.11</button>
+        </div>
+        <button id="connect-btn" type="button" class="connect-pill">Connect</button>
+      </div>
+    </header>
+
+    <!-- Workspace container: adapts between DEC VT220 hardware and Windows 3.11 Desktop -->
+    <div class="stage">
+      <!-- Windows 3.11 Program Manager: Internet folder (shown in Win 3.11 mode) -->
+      <aside class="win31-window win31-trumpet" aria-label="Internet folder">
+        <div class="win31-titlebar">
+          <span class="win31-sysbox" aria-hidden="true"><span></span></span>
+          <span class="win31-title">Internet</span>
+          <span class="win31-winbtns" aria-hidden="true">
+            <span class="win31-btn">▼</span>
+            <span class="win31-btn">▲</span>
+          </span>
+        </div>
+        <div class="win31-folder-body">
+          <button type="button" class="win31-icon is-selected" id="win-icon-trumpet" title="Connect via Trumpet Winsock">
+            <svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect width="32" height="32" fill="#0000a8"/>
+              <rect x="2" y="10" width="18" height="3" fill="#ffff55"/>
+              <rect x="20" y="8" width="4" height="7" fill="#ffff55"/>
+              <rect x="24" y="6" width="5" height="11" fill="#ffff55"/>
+              <rect x="28" y="4" width="2" height="15" fill="#fff099"/>
+              <rect x="8" y="6" width="2" height="4" fill="#ffff55"/>
+              <rect x="11" y="6" width="2" height="4" fill="#ffff55"/>
+              <rect x="14" y="6" width="2" height="4" fill="#ffff55"/>
+              <rect x="7" y="13" width="10" height="2" fill="#d4b800"/>
+              <text x="16" y="29" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold" fill="#55ff55">TCP</text>
+            </svg>
+            <span>Trumpet Winsock</span>
+          </button>
+
+          <button type="button" class="win31-icon" id="win-icon-ciist" title="Return to CIIST Dungeon VT220">
+            <svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="3" width="28" height="21" fill="#d8cea9" stroke="#222" stroke-width="1"/>
+              <rect x="5" y="6" width="22" height="13" fill="#0d1e1c"/>
+              <rect x="7" y="9" width="10" height="2" fill="#4ef0e8"/>
+              <rect x="7" y="13" width="6" height="2" fill="#4ef0e8"/>
+              <rect x="6" y="21" width="7" height="2" fill="#6b4444"/>
+              <rect x="23" y="21" width="3" height="2" fill="#33ff55"/>
+              <rect x="8" y="25" width="16" height="4" fill="#bdb18a" stroke="#222" stroke-width="1"/>
+            </svg>
+            <span>CIIST Dungeon</span>
+          </button>
+
+          <button type="button" class="win31-icon" id="win-icon-ping" title="Ping NUTS server">
+            <svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect width="32" height="32" fill="#0000a8"/>
+              <polygon points="16,4 6,15 26,15" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <rect x="2" y="17" width="28" height="11" fill="#ffff55"/>
+              <text x="16" y="26" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#000000">PING</text>
+            </svg>
+            <span>Ping</span>
+          </button>
+
+          <a class="win31-icon" href="/" title="Open Durable MOO">
+            <svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="3" width="28" height="24" fill="#c0c0c0" stroke="#000" stroke-width="2"/>
+              <rect x="4" y="5" width="24" height="4" fill="#0000a8"/>
+              <rect x="4" y="10" width="24" height="15" fill="#fffbf5"/>
+              <text x="16" y="21" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#521000">MOO</text>
+            </svg>
+            <span>Durable MOO</span>
+          </a>
+
+          <button type="button" class="win31-icon" id="win-icon-vt100" title="Focus VT100 Emulator">
+            <svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="4" width="28" height="22" fill="#000000" stroke="#808080" stroke-width="2"/>
+              <text x="6" y="15" font-family="monospace" font-size="9" fill="#55ff55">VT&gt;</text>
+              <rect x="22" y="8" width="4" height="8" fill="#55ff55"/>
+              <rect x="6" y="20" width="14" height="2" fill="#55ff55"/>
+            </svg>
+            <span>VT100 Talker</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Terminal chassis: DEC VT220 in CIIST mode, Windows 3.11 VT100 window in Win 3.11 mode -->
+      <main class="terminal-chassis" aria-label="NUTS 3.3.3 Terminal">
+        <div class="win31-titlebar win31-term-titlebar">
+          <span class="win31-sysbox" aria-hidden="true"><span></span></span>
+          <span class="win31-title">VT100 Terminal - [Cyberia]</span>
+          <span class="win31-winbtns" aria-hidden="true">
+            <span class="win31-btn">▼</span>
+            <span class="win31-btn">▲</span>
+          </span>
+        </div>
+        <div class="win31-menubar" role="menubar" aria-label="VT100 Menu">
+          <button type="button" class="win31-menu-item" id="win-menu-conn"><u>C</u>onnect</button>
+          <button type="button" class="win31-menu-item" id="win-menu-clear"><u>E</u>dit: Clear</button>
+          <button type="button" class="win31-menu-item" id="win-menu-ciist"><u>D</u>ungeon (VT220)</button>
+          <span class="win31-menu-status" id="win-status-text">Ready</span>
+        </div>
+
+        <div class="vt220-bezel">
+          <div class="vt220-recess">
+            <div
+              id="terminal"
+              class="crt-screen"
+              role="region"
+              aria-label="Interactive VT220 terminal. Click and type directly."
+              tabindex="0"
+            >
+              <div class="crt-glass-glare" aria-hidden="true"></div>
+              <div class="crt-scanlines" aria-hidden="true"></div>
+              <div id="crt-viewport" class="crt-viewport" role="log" aria-live="polite" aria-relevant="additions">
+                <div class="crt-columns"><span id="crt-history"></span><span id="crt-live-line" class="crt-live-line"><span id="crt-input-before"></span><span id="crt-cursor" class="crt-cursor">&nbsp;</span><span id="crt-input-after"></span></span></div>
+              </div>
+              <textarea
+                id="term-hidden-input"
+                aria-label="Direct terminal keyboard input"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="vt220-chin" aria-hidden="true">
+            <div class="dec-plaque">
+              <div class="dec-logo">
+                <span>d</span><span>i</span><span>g</span><span>i</span><span>t</span><span>a</span><span>l</span>
+              </div>
+              <span class="dec-model">VT220</span>
+            </div>
+            <div class="vt220-led-slot">
+              <span id="vt220-led" class="vt220-led" data-state="disconnected"></span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="ciist-footer">
+      <span id="footer-status">Disconnected</span>
+      <span>Click screen to type directly &middot; Enter sends &middot; ↑/↓ history &middot; Ctrl+L clear</span>
+    </footer>
+  </body>
+</html>

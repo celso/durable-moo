@@ -44,6 +44,16 @@ The Worker's HTTP handler serves the terminal page and bundled Rioterm JS/Wasm;
 browser play does not require Spectrum. The diagram above shows the native TCP
 path.
 
+## Companion NUTS 3.3.3 talker & Durable Object RPC bridge
+
+This repository also includes a companion **NUTS 3.3.3** talker running as WebAssembly
+in a second SQLite-backed Durable Object (`NutsDurableObject`), available at `/nuts`
+and linked live to `GameWorld` over **Durable Object RPC** (`@nuts`, `@smail`,
+`@nutswho` from MOO; `.moo`, `.moowho`, and room `ua` from NUTS).
+
+See [README.nuts.md](README.nuts.md) for the multi-DO architecture diagram,
+Cloudflare services breakdown, and build/test instructions.
+
 ## Run locally
 
 Requires Node.js 22+, pnpm 11.5.2 (Corepack), and a TCP client such as `nc` or
@@ -157,7 +167,7 @@ pnpm run deploy
 The deploy script rebuilds Wasm, checks the project, and deploys `durable-moo`
 along with the bundled terminal assets. Open the deployed Worker's HTTPS URL to
 play in a browser.
-Only the `GameWorld` Durable Object is needed. Logs and traces are enabled.
+The `GameWorld` and `NutsDurableObject` Durable Objects are both deployed automatically via the migrations in `wrangler.jsonc`. Logs and traces are enabled.
 
 The Worker URL is HTTP-only: connecting to `workers.dev:7777` or sending HTTP
 `CONNECT` does **not** invoke the TCP handler. For public TCP:
