@@ -4,11 +4,12 @@
 interface __BaseEnv_Env {
 	ASSETS: Fetcher;
 	GAME_WORLD: DurableObjectNamespace<import("./src/index").GameWorld>;
+	NUTS_WORLD: DurableObjectNamespace<import("./src/index").NutsDurableObject>;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
 		mainModule: typeof import("./src/index");
-		durableNamespaces: "GameWorld";
+		durableNamespaces: "GameWorld" | "NutsDurableObject";
 	}
 	interface Env extends __BaseEnv_Env {}
 }
